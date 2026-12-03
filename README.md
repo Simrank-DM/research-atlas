@@ -39,7 +39,9 @@ python -m pytest -q                         # unit + adversarial tests
 python scripts/registers.py knowledge-base  # check your research registers
 ```
 
-Then install the skills for your agent host: [docs/installation.md](docs/installation.md). First real task: [docs/getting-started.md](docs/getting-started.md).
+**One combined skill.** `python scripts/build_bundle.py` packages everything (router, 23 modules, 18 workflows, templates, scripts) as `dist/research-atlas.skill`, which you can add to Claude as a single skill.
+
+Or install the skills individually for your agent host: [docs/installation.md](docs/installation.md). First real task: [docs/getting-started.md](docs/getting-started.md).
 
 ## Repository map
 

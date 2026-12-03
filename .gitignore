@@ -12,3 +12,4 @@ knowledge-base/**/*.pdf
 *.pdf
 !docs/**/*.pdf
 tests/evals/runs/
+dist/
