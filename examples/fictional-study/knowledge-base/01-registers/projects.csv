@@ -1,0 +1,2 @@
+project_id,title,type,course,owner,status,stage,created,passport_path
+PRJ-demo,Personalization and trust (demo),course,DEMO-101,student,in_progress,drafting,2026-12-01,04-projects/PRJ-demo/passport.yaml

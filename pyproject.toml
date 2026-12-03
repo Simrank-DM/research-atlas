@@ -1,0 +1,13 @@
+[project]
+name = "research-atlas"
+version = "0.1.0"
+description = "Agent skills, workflows and integrity checks for academic research and research organization"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = ["PyYAML>=6.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

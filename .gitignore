@@ -1,0 +1,14 @@
+__pycache__/
+.pytest_cache/
+*.pyc
+.env
+.venv/
+_output/
+*_files/
+.quarto/
+# research data hygiene
+knowledge-base/**/raw/
+knowledge-base/**/*.pdf
+*.pdf
+!docs/**/*.pdf
+tests/evals/runs/

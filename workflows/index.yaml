@@ -1,0 +1,388 @@
+# Source of truth for the 18 workflows. Rendered to workflows/NN-*.md by scripts/build_workflows.py.
+# Every workflow preserves provenance: each stage writes to registers/passport, and the next stage reads from there.
+
+common:
+  approvals_always: [deletion, external transfer, publishing, submission]
+  recovery_default: Resume from passport.last_verified_checkpoint; re-run only the failed stage; never continue from an unverified draft.
+
+workflows:
+  - id: "01"
+    slug: topic-to-proposal
+    name: Topic → proposal
+    agents: [researcher, librarian, methodologist, academic-editor, fact-checker]
+    skills: [research-discovery, source-intelligence, research-gap-validator, methodology-selector, critical-review, human-tone-academic-writing, citation-management]
+    inputs: [topic or interest, constraints (deadline; data; methods; course rules), proposal template or rubric if any]
+    outputs: [brief.md, proposal draft (QMD/DOCX), passport with approved scope, sources.csv rows, decisions.csv rows]
+    steps:
+      - Scoping search (8–15 sources) and territory summary with source IDs
+      - Candidate questions with FINER scores
+      - "CHECKPOINT: user approves question"
+      - Gap validation of the gap statement
+      - Framework, objectives, hypotheses
+      - Method shortlist and recommendation
+      - "CHECKPOINT: user approves scope and method"
+      - Draft proposal from approved evidence
+      - Critical review (peer reviewer, methodologist lenses)
+      - Fact check and citation check
+      - "CHECKPOINT: user approves final"
+    decisions: [question wording, design, sample, timeline]
+    quality: [every factual sentence has a source ID, gap verdict logged with date, FINER 0 on feasible/ethical stops progress]
+    errors:
+      - failure: "literature too thin"
+        recovery: "widen to adjacent construct or switch to exploratory design"
+      - failure: "question will not converge"
+        recovery: "offer narrower descriptive version"
+    done_when: Proposal approved by user, claim check passes, citations verified or flagged
+
+  - id: "02"
+    slug: question-to-literature-review
+    name: Question → literature review
+    agents: [researcher, librarian, academic-editor, fact-checker]
+    skills: [literature-review, source-intelligence, citation-management, paper-analysis, contradiction-finder, research-gap-validator, critical-review, human-tone-academic-writing]
+    inputs: [approved question, review type, scope limits (years; languages; source types)]
+    outputs: [search-log.md, notes per source, matrix.csv, theme synthesis, gap list, literature review draft, bibliography]
+    steps:
+      - Concept table and query strings; pilot against known papers
+      - Search databases; log strings and counts
+      - Backward/forward citation chasing
+      - De-duplicate and register
+      - "CHECKPOINT: user approves source set (and screening criteria if scoping/systematic)"
+      - Paper analysis into notes and matrix
+      - Theme synthesis with contradictions
+      - Critical review for confirmation bias and cherry-picking
+      - Draft review; fact and citation check
+    decisions: [databases, date limits, inclusion rules, themes]
+    quality: [each theme ≥2 sources including disagreeing ones, search reproducible from log, no claim without anchor]
+    errors:
+      - failure: "API failure or rate limit"
+        recovery: "retry later or use user export; mark pending"
+      - failure: "paywalled key paper"
+        recovery: "record paywalled; use legal OA or abstract labelled abstract_only; ask user for library access"
+    done_when: Draft passes claim check; search log complete; bibliography verified
+
+  - id: "03"
+    slug: search-to-evidence-synthesis
+    name: Search → evidence synthesis
+    agents: [librarian, researcher, fact-checker]
+    skills: [source-intelligence, literature-review, contradiction-finder, critical-review]
+    inputs: [focused question, search scope]
+    outputs: [evidence table (claim; sources; strength; conflicts), synthesis memo]
+    steps:
+      - Search and register
+      - Grade sources (type + 8-question score)
+      - Extract claims into evidence ledger with locations
+      - Group by claim; rate strength (number, design, consistency, directness)
+      - Contradiction analysis
+      - Synthesis memo with confidence per conclusion
+    decisions: [what counts as strong evidence for this question]
+    quality: [no conclusion stronger than its weakest essential link, conflicts reported]
+    errors:
+      - failure: "only secondary sources found"
+        recovery: "trace to primary or label secondary"
+    done_when: Every conclusion has evidence rows and a stated confidence
+
+  - id: "04"
+    slug: paper-to-structured-notes
+    name: Paper → structured notes
+    agents: [librarian]
+    skills: [paper-analysis, research-organizer, citation-management]
+    inputs: [PDF or DOI or citation, project link (optional)]
+    outputs: [03-notes/<source_id>.md, sources.csv row, matrix row]
+    steps:
+      - Identify and register (dedupe)
+      - Extract fields with label and anchor
+      - Appraise
+      - Optional reflection in user's words
+      - Refresh matrix (lit_matrix.py)
+    decisions: [reading depth]
+    quality: [missing values stay missing, reading_status honest]
+    errors:
+      - failure: "only abstract available"
+        recovery: "reading_status abstract_only; fields labelled missing"
+    done_when: Note saved, registers validate
+
+  - id: "05"
+    slug: papers-to-literature-matrix
+    name: Papers → literature matrix
+    agents: [librarian, researcher]
+    skills: [paper-analysis, research-organizer, contradiction-finder]
+    inputs: [set of source IDs or PDFs, matrix columns (default schema)]
+    outputs: [matrix.csv, matrix.xlsx/HTML view, conflicts list]
+    steps:
+      - Ensure each paper has a note (workflow 04)
+      - Build matrix (lit_matrix.py)
+      - Review consistency of coding across papers
+      - Run contradiction-finder
+    decisions: [extra columns]
+    quality: [every cell labelled; anchors present for reported cells]
+    errors:
+      - failure: "inconsistent construct names"
+        recovery: "add construct mapping table; do not rename source terms"
+    done_when: Matrix validates; conflicts listed
+
+  - id: "06"
+    slug: theory-to-real-world-case
+    name: Theory → real-world case
+    agents: [researcher, librarian, fact-checker]
+    skills: [real-world-examples, source-intelligence, critical-review, specializations]
+    inputs: [theory or mechanism, candidate company or industry]
+    outputs: [case study (templates/case-study.md), evidence ledger rows]
+    steps:
+      - Define what the theory predicts we would observe
+      - Collect primary disclosures, academic studies, dated journalism, industry analysis
+      - Verify every number (verify-claim)
+      - Map evidence to predictions; list alternative explanations
+      - Write case; fact check
+    decisions: [case selection]
+    quality: [dates on all facts, company claims labelled, ≥1 alternative explanation]
+    errors:
+      - failure: "popular claim has no primary source"
+        recovery: "drop it or label unverified anecdote"
+    done_when: Case passes fact check
+
+  - id: "07"
+    slug: gap-to-conceptual-framework
+    name: Gap → conceptual framework
+    agents: [researcher, methodologist]
+    skills: [research-gap-validator, research-discovery, consumer-behavior, critical-review]
+    inputs: [validated gap, candidate theories]
+    outputs: [framework diagram (Mermaid), construct definitions, path rationale table]
+    steps:
+      - Confirm gap verdict
+      - Select theory explaining the mechanism
+      - Define constructs and measures
+      - Justify each path (theory + prior evidence or 'proposed')
+      - Critical review of framework logic
+      - "CHECKPOINT: user approves framework"
+    decisions: [theory, constructs, paths]
+    quality: [no path without rationale, levels of analysis consistent]
+    errors:
+      - failure: "constructs overlap"
+        recovery: "merge or justify discriminant validity plan"
+    done_when: Framework approved and recorded
+
+  - id: "08"
+    slug: framework-to-hypotheses
+    name: Framework → hypotheses
+    agents: [methodologist, statistician]
+    skills: [research-discovery, methodology-selector, statistical-analysis]
+    inputs: [approved framework]
+    outputs: [hypotheses list mapped to paths and tests, power/sample plan]
+    steps:
+      - One hypothesis per path; directional and falsifiable
+      - Map to test and model
+      - Power analysis with cited effect size
+      - "CHECKPOINT: approve hypotheses (and preregister if appropriate)"
+    decisions: [effect size assumption, alpha, one/two-sided]
+    quality: [each hypothesis testable with planned data]
+    errors:
+      - failure: "required n infeasible"
+        recovery: "simplify model or change design"
+    done_when: Hypotheses and analysis plan approved
+
+  - id: "09"
+    slug: survey-to-statistical-analysis
+    name: Survey → statistical analysis
+    agents: [statistician, methodologist, fact-checker]
+    skills: [statistical-analysis, research-reproducibility, consumer-behavior]
+    inputs: [raw survey export, questionnaire, analysis plan]
+    outputs: [data dictionary, cleaned data, measurement and structural results, runs.csv rows, results section]
+    steps:
+      - Data dictionary and raw-data checksum
+      - Cleaning with logged exclusions
+      - EDA
+      - Reliability, EFA/CFA
+      - Structural model / hypothesis tests
+      - Assumption checks and robustness
+      - Reproducibility rerun
+      - Results write-up from outputs
+    decisions: [exclusion rules (pre-set), estimator, model changes]
+    quality: [every number has run ID, fit and reliability reported, deviations from plan logged]
+    errors:
+      - failure: "poor model fit"
+        recovery: "theory-justified respecification only, all changes reported"
+      - failure: "high missingness"
+        recovery: "FIML/multiple imputation with justification"
+    done_when: Reproducibility check passes; results reviewed by fact-checker
+
+  - id: "10"
+    slug: raw-data-to-reproducible-report
+    name: Raw data → reproducible report
+    agents: [statistician, academic-editor]
+    skills: [statistical-analysis, research-reproducibility, quarto-publisher]
+    inputs: [raw data, question, audience]
+    outputs: [Quarto project, rendered HTML/PDF, environment lockfile, run log]
+    steps:
+      - Project scaffold and checksums
+      - Scripts for cleaning and analysis with seeds
+      - QMD that reads outputs (no typed numbers)
+      - Render and inspect
+      - Reproducibility rerun
+    decisions: [output formats]
+    quality: [renders from clean session, relative paths, no restricted data in outputs]
+    errors:
+      - failure: "render fails"
+        recovery: "fix and rerun; never paste outputs manually"
+    done_when: Report renders and rerun matches
+
+  - id: "11"
+    slug: systematic-review-to-prisma
+    name: Systematic review → PRISMA
+    agents: [researcher, librarian, methodologist, fact-checker]
+    skills: [literature-review, source-intelligence, research-organizer, critical-review]
+    inputs: [protocol (question; PICO/PEO; criteria), databases]
+    outputs: [protocol.md, search log, screening.csv, PRISMA 2020 counts and flow diagram, included-studies table]
+    steps:
+      - Protocol drafted
+      - "CHECKPOINT: user approves protocol (consider registration, e.g., OSF/PROSPERO)"
+      - Search all sources; export; de-duplicate
+      - Pilot screening on 20–50 records; refine criteria
+      - Title/abstract screening, two reviewers (AI may be one only if a human checks); conflicts adjudicated by human
+      - Full-text screening with one reason per exclusion
+      - Audit a sample of exclusions
+      - PRISMA counts from screening.csv
+    decisions: [criteria changes (logged), adjudications]
+    quality: [counts reconcile, no exclusion from a failed model call, reasons recorded]
+    errors:
+      - failure: "missing decisions"
+        recovery: "keep pending; do not count as excluded"
+    done_when: PRISMA counts reconcile with screening.csv; human confirms
+
+  - id: "12"
+    slug: meta-analysis-to-effect-extraction
+    name: Meta-analysis → effect extraction
+    agents: [statistician, librarian, fact-checker]
+    skills: [statistical-analysis, paper-analysis, research-reproducibility]
+    inputs: [included studies from workflow 11, extraction schema]
+    outputs: [extraction sheet with anchors, converted effect sizes, agreement report, meta-analysis results]
+    steps:
+      - "CHECKPOINT: approve extraction schema"
+      - Human-code a benchmark subset
+      - Extract (human or AI-assisted) with anchors
+      - Compare AI vs human; Krippendorff's alpha per field; adjudicate
+      - Convert effects in code; log formulas
+      - Random-effects model, heterogeneity, bias checks
+    decisions: [effect metric, dependency handling, moderators]
+    quality: [no unanchored value, AI codes human-confirmed]
+    errors:
+      - failure: "effect not computable"
+        recovery: "mark missing; contact authors or exclude with reason"
+    done_when: Results reproducible; extraction audited
+
+  - id: "13"
+    slug: findings-to-managerial-implications
+    name: Findings → managerial implications
+    agents: [academic-editor, researcher]
+    skills: [academic-to-business, specializations, human-tone-academic-writing]
+    inputs: [verified findings with design and population]
+    outputs: [implications section or decision memo]
+    steps:
+      - For each finding - so what, for whom, confidence, test before scaling
+      - Draft in business register
+      - Check strength language against design
+    decisions: [audience]
+    quality: [no upgrade of evidence strength]
+    errors:
+      - failure: "findings too weak for action"
+        recovery: "recommend a test instead of a rollout"
+    done_when: Each implication traces to a finding
+
+  - id: "14"
+    slug: draft-to-peer-reviewed-revision
+    name: Draft → peer-reviewed revision
+    agents: [researcher, academic-editor, fact-checker]
+    skills: [critical-review, human-tone-academic-writing, citation-management, contradiction-finder]
+    inputs: [draft, rubric or venue criteria]
+    outputs: [review report, revision roadmap, revised draft, response table]
+    steps:
+      - Commit to criteria before reading
+      - Multi-lens review
+      - Revision roadmap (each finding → action → location)
+      - "CHECKPOINT: user decides which findings to act on"
+      - Revise; re-review changed parts only
+      - Fact and citation check
+    decisions: [accept/decline each finding, with reason]
+    quality: [every critical finding resolved or explicitly overridden]
+    errors:
+      - failure: "revision introduces new claims"
+        recovery: "add ledger entries or remove"
+    done_when: Re-review shows no open critical findings
+
+  - id: "15"
+    slug: project-to-presentation
+    name: Project → presentation
+    agents: [academic-editor]
+    skills: [academic-to-business, quarto-publisher, human-tone-academic-writing]
+    inputs: [approved findings, audience, time limit]
+    outputs: [slide outline (one message per slide), deck (Quarto Reveal.js or other), speaker notes]
+    steps:
+      - Storyline - answer, 3–5 supports, implications, next step
+      - One claim per slide with source or run ID in notes
+      - Build deck; check figures readable
+    decisions: [format and length]
+    quality: [every number on a slide traceable]
+    errors:
+      - failure: "too many findings"
+        recovery: "move to appendix"
+    done_when: Deck reviewed and traceable
+
+  - id: "16"
+    slug: industry-trend-to-academic-opportunity
+    name: Industry trend → academic opportunity
+    agents: [researcher, librarian]
+    skills: [academic-to-business, source-intelligence, research-gap-validator, research-discovery]
+    inputs: [trend description or article]
+    outputs: [trend evidence memo, 2–3 research questions, gap verdict]
+    steps:
+      - Verify trend with dated primary evidence
+      - Identify assumed mechanism and theory
+      - Draft researchable questions with designs
+      - Gap validation
+    decisions: [which question to pursue]
+    quality: [trend claims verified, hype labelled]
+    errors:
+      - failure: "trend not supported by data"
+        recovery: "report that; question may become 'is it real?'"
+    done_when: User picks a question or drops the trend
+
+  - id: "17"
+    slug: archive-to-organized-knowledge-base
+    name: Archive → organized knowledge base
+    agents: [librarian]
+    skills: [research-organizer, citation-management]
+    inputs: [folder of PDFs, notes, exports, old projects]
+    outputs: [registers populated, notes stubs, duplicate report, unresolved list]
+    steps:
+      - Inventory files (read-only)
+      - Extract identifiers (DOI, title) and import bibliographies
+      - De-duplicate; propose merges
+      - "CHECKPOINT: user approves merges and renames"
+      - Register, link to projects, create note stubs
+      - Validate registers
+    decisions: [merges, project assignments]
+    quality: [no originals modified, one record per work]
+    errors:
+      - failure: "unidentifiable files"
+        recovery: "list for manual review; do not guess metadata"
+    done_when: Registers validate; unresolved list delivered
+
+  - id: "18"
+    slug: report-to-publication-ready-manuscript
+    name: Report → publication-ready manuscript
+    agents: [researcher, academic-editor, fact-checker, statistician]
+    skills: [human-tone-academic-writing, citation-management, critical-review, research-reproducibility, quarto-publisher]
+    inputs: [report or thesis chapter, target venue and guidelines]
+    outputs: [manuscript in venue format, cover letter draft, AI-use disclosure, replication package]
+    steps:
+      - Venue guidelines check (length, structure, style, data policy, AI policy)
+      - Restructure to venue format with evidence map
+      - Integrity gate - claims, citations, numbers
+      - Multi-lens review and revision (workflow 14)
+      - Final integrity gate and reproducibility check
+      - "CHECKPOINT: user approves submission package (user submits)"
+    decisions: [venue, framing]
+    quality: [final references reflect latest citation audit, disclosure matches policy]
+    errors:
+      - failure: "word limit exceeded"
+        recovery: "cut content, not font or margins"
+    done_when: User has a complete package; submission done by user

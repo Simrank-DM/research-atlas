@@ -1,0 +1,8 @@
+{
+  "name": "research-atlas",
+  "version": "0.1.0",
+  "description": "Academic research, research intelligence and research organization: skills, agents and workflows with evidence-integrity checks.",
+  "author": { "name": "Sim Saini" },
+  "license": "MIT",
+  "keywords": ["research", "literature review", "citations", "statistics", "marketing", "academic writing"]
+}

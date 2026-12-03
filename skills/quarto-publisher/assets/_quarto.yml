@@ -1,0 +1,17 @@
+project:
+  type: default
+  output-dir: _output
+format:
+  html:
+    toc: true
+    embed-resources: true
+  pdf:
+    documentclass: article
+    geometry: margin=1in
+  docx: default
+bibliography: references.bib
+csl: apa.csl
+execute:
+  echo: false
+  warning: false
+  freeze: auto

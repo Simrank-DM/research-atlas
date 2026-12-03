@@ -1,0 +1,2 @@
+assignment_id,project_id,course,title,rubric_link,due_date,due_date_confirmed,priority,status,next_action,deliverable_path,submitted_at,published_url
+ASG-demo-01,PRJ-demo,DEMO-101,Short literature review,,2026-12-15,no,high,in_progress,Verify CLM-demo-002 against p. 6,04-projects/PRJ-demo/report/review.qmd,,

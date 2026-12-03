@@ -1,0 +1,96 @@
+{
+  "_comment": "Single source of truth for research-organizer registers. Used by scripts/registers.py and documented in docs/data-standards.md.",
+  "vocab": {
+    "verification_status": ["unverified", "metadata_verified", "full_text_checked", "claim_verified", "conflicting", "unavailable", "retracted", "pending"],
+    "statement_label": ["reported", "author-interpretation", "ai-inference", "missing"],
+    "support_status": ["supported", "partially_supported", "unsupported", "conflicting", "pending"],
+    "reading_status": ["to_read", "abstract_only", "skimmed", "full_text", "noted"],
+    "access_status": ["open", "institutional", "paywalled", "unavailable", "unknown"],
+    "retraction_status": ["none_found", "retracted", "corrected", "expression_of_concern", "not_checked"],
+    "source_type": ["peer_reviewed", "preprint", "book", "book_chapter", "conference", "thesis", "government", "industry_report", "corporate", "journalism", "opinion", "dataset", "other"],
+    "work_status": ["not_started", "in_progress", "blocked", "in_review", "done", "submitted", "archived"],
+    "priority": ["high", "medium", "low"],
+    "yes_no": ["yes", "no"],
+    "screen_decision": ["include", "exclude", "pending"],
+    "screen_stage": ["ta", "ft"],
+    "project_type": ["course", "capstone", "thesis", "research", "business", "personal"]
+  },
+  "registers": {
+    "projects.csv": {
+      "key": "project_id",
+      "columns": ["project_id", "title", "type", "course", "owner", "status", "stage", "created", "passport_path"],
+      "required": ["project_id", "title", "type", "status"],
+      "enums": {"type": "project_type", "status": "work_status"},
+      "dates": ["created"]
+    },
+    "assignments.csv": {
+      "key": "assignment_id",
+      "columns": ["assignment_id", "project_id", "course", "title", "rubric_link", "due_date", "due_date_confirmed", "priority", "status", "next_action", "deliverable_path", "submitted_at", "published_url"],
+      "required": ["assignment_id", "title", "status", "due_date_confirmed"],
+      "enums": {"priority": "priority", "status": "work_status", "due_date_confirmed": "yes_no"},
+      "dates": ["due_date", "submitted_at"],
+      "fk": {"project_id": "projects.csv"}
+    },
+    "sources.csv": {
+      "key": "source_id",
+      "columns": ["source_id", "doi", "title", "authors", "year", "venue", "source_type", "url", "zotero_key", "access_status", "verification_status", "reading_status", "retraction_status", "date_added"],
+      "required": ["source_id", "title", "verification_status"],
+      "enums": {"source_type": "source_type", "access_status": "access_status", "verification_status": "verification_status", "reading_status": "reading_status", "retraction_status": "retraction_status"},
+      "dates": ["date_added"],
+      "unique": ["doi"]
+    },
+    "assignment_sources.csv": {
+      "key": null,
+      "columns": ["assignment_id", "source_id", "role", "date_added"],
+      "required": ["assignment_id", "source_id"],
+      "fk": {"assignment_id": "assignments.csv", "source_id": "sources.csv"},
+      "dates": ["date_added"]
+    },
+    "claims.csv": {
+      "key": "claim_id",
+      "columns": ["claim_id", "project_id", "claim_text", "claim_type", "source_id", "location", "support_status", "checker", "checked_date"],
+      "required": ["claim_id", "claim_text", "claim_type", "support_status"],
+      "enums": {"claim_type": "statement_label", "support_status": "support_status"},
+      "dates": ["checked_date"],
+      "fk": {"project_id": "projects.csv", "source_id": "sources.csv"}
+    },
+    "matrix.csv": {
+      "key": null,
+      "columns": ["source_id", "study_id", "research_question", "theory", "constructs", "design", "sample", "method", "main_findings", "effect_sizes", "limitations", "page_anchor", "label", "verification_status"],
+      "required": ["source_id", "label", "verification_status"],
+      "enums": {"label": "statement_label", "verification_status": "verification_status"},
+      "fk": {"source_id": "sources.csv"}
+    },
+    "runs.csv": {
+      "key": "run_id",
+      "columns": ["run_id", "project_id", "dataset_version", "script_path", "model_spec", "output_path", "assumptions_checked", "executed_at"],
+      "required": ["run_id", "script_path", "output_path", "executed_at"],
+      "enums": {"assumptions_checked": "yes_no"},
+      "dates": ["executed_at"],
+      "fk": {"project_id": "projects.csv"}
+    },
+    "decisions.csv": {
+      "key": "decision_id",
+      "columns": ["decision_id", "project_id", "date", "issue", "alternatives", "selected_option", "rationale", "approver", "impact"],
+      "required": ["decision_id", "date", "issue", "selected_option", "approver"],
+      "dates": ["date"],
+      "fk": {"project_id": "projects.csv"}
+    },
+    "tasks.csv": {
+      "key": "task_id",
+      "columns": ["task_id", "project_id", "assignment_id", "title", "status", "blocked_by", "due_date", "next_action"],
+      "required": ["task_id", "title", "status"],
+      "enums": {"status": "work_status"},
+      "dates": ["due_date"],
+      "fk": {"project_id": "projects.csv", "assignment_id": "assignments.csv"}
+    },
+    "screening.csv": {
+      "key": null,
+      "columns": ["record_id", "source_id", "stage", "reviewer", "decision", "reason", "location", "date"],
+      "required": ["record_id", "stage", "reviewer", "decision"],
+      "enums": {"stage": "screen_stage", "decision": "screen_decision"},
+      "dates": ["date"],
+      "fk": {"source_id": "sources.csv"}
+    }
+  }
+}

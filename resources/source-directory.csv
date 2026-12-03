@@ -1,0 +1,76 @@
+name,url,category,subject,evidence_type,access,api,methodology,bias,limitations
+Crossref,https://www.crossref.org,academic-discovery,all,metadata registry,free,REST API (api.crossref.org),publisher deposits,coverage depends on deposits,metadata errors; no full text
+OpenAlex,https://openalex.org,academic-discovery,all,bibliographic graph,free,REST API,"aggregated from Crossref, MAG successor, repositories",algorithmic concepts/affiliations,entity disambiguation errors
+Semantic Scholar,https://www.semanticscholar.org,academic-discovery,all (strong CS/biomed),bibliographic graph + abstracts,free,Graph API (key optional),AI-extracted metadata,coverage skew to CS/biomed,TLDRs are machine summaries
+Google Scholar,https://scholar.google.com,academic-discovery,all,search index,free,none (no scraping),opaque ranking,citation-count driven ranking,no API; duplicates; grey literature mixed in
+Web of Science,https://www.webofscience.com,academic-discovery,all,curated citation index,institutional,institutional API,curated journal list,English/Western journal skew,subscription
+Scopus,https://www.scopus.com,academic-discovery,all,curated citation index,institutional,institutional API,curated,publisher-owned (Elsevier),subscription
+JSTOR,https://www.jstor.org,academic-discovery,"humanities, social science, business",archive,institutional/partial OA,none public,journal archive,older content emphasis,moving walls
+EBSCO Business Source Complete,https://www.ebsco.com,academic-discovery,"business, marketing",database,institutional,institutional,aggregator,mixed trade and academic,check peer-review filter
+SSRN,https://www.ssrn.com,preprints,"business, economics, law",working papers,free,none public,author uploads,not peer reviewed,versions change; check published version
+arXiv,https://arxiv.org,preprints,"CS, stats, econ, physics",preprints,free,API,"moderated, not peer reviewed",preprint,check for published version
+PubMed,https://pubmed.ncbi.nlm.nih.gov,academic-discovery,"biomedical, health",indexed literature,free,E-utilities,MEDLINE indexing,biomedical scope,abstracts only for many
+Europe PMC,https://europepmc.org,academic-discovery,life sciences,literature + full text,free,REST API,aggregated,life-science scope,
+DOAJ,https://doaj.org,open-access,all,OA journal directory,free,API,inclusion criteria,OA journals only,listing is not a quality guarantee
+Unpaywall,https://unpaywall.org,open-access,all,legal OA locations,free,API (email param),harvested OA copies,,only legal OA; version may be preprint
+CORE,https://core.ac.uk,open-access,all,repository aggregation,free,API (key),harvested repositories,,metadata quality varies
+ProQuest Dissertations,https://www.proquest.com,grey-literature,all,theses,institutional,institutional,,,not peer reviewed in journal sense
+Journal of Marketing,,journal,marketing,peer-reviewed,subscription/partial OA,via Crossref/OpenAlex,peer review,publication bias toward significant results,verify each article individually
+Journal of Marketing Research,,journal,marketing,peer-reviewed,subscription/partial OA,via Crossref/OpenAlex,peer review,publication bias toward significant results,verify each article individually
+Journal of Consumer Research,,journal,consumer behavior,peer-reviewed,subscription/partial OA,via Crossref/OpenAlex,peer review,publication bias toward significant results,verify each article individually
+Journal of Consumer Psychology,,journal,consumer behavior,peer-reviewed,subscription/partial OA,via Crossref/OpenAlex,peer review,publication bias toward significant results,verify each article individually
+Marketing Science,,journal,"marketing, quant",peer-reviewed,subscription/partial OA,via Crossref/OpenAlex,peer review,publication bias toward significant results,verify each article individually
+Journal of the Academy of Marketing Science,,journal,marketing,peer-reviewed,subscription/partial OA,via Crossref/OpenAlex,peer review,publication bias toward significant results,verify each article individually
+International Journal of Research in Marketing,,journal,marketing,peer-reviewed,subscription/partial OA,via Crossref/OpenAlex,peer review,publication bias toward significant results,verify each article individually
+Journal of Business Research,,journal,business,peer-reviewed,subscription/partial OA,via Crossref/OpenAlex,peer review,publication bias toward significant results,verify each article individually
+Journal of Retailing,,journal,retail,peer-reviewed,subscription/partial OA,via Crossref/OpenAlex,peer review,publication bias toward significant results,verify each article individually
+Management Science,,journal,"management, ops",peer-reviewed,subscription/partial OA,via Crossref/OpenAlex,peer review,publication bias toward significant results,verify each article individually
+Strategic Management Journal,,journal,strategy,peer-reviewed,subscription/partial OA,via Crossref/OpenAlex,peer review,publication bias toward significant results,verify each article individually
+Journal of Fashion Marketing and Management,,journal,fashion,peer-reviewed,subscription/partial OA,via Crossref/OpenAlex,peer review,publication bias toward significant results,verify each article individually
+International Journal of Forecasting,,journal,forecasting,peer-reviewed,subscription/partial OA,via Crossref/OpenAlex,peer review,publication bias toward significant results,verify each article individually
+McKinsey & Company insights,https://www.mckinsey.com/insights,industry,"strategy, retail, AI",industry report,free summaries / paid,none or paid,often surveys or proprietary data; method disclosure varies,commercial interest; client-driven framing,check method box; cite original data for aggregators
+BCG,https://www.bcg.com,industry,"strategy, AI",industry report,free summaries / paid,none or paid,often surveys or proprietary data; method disclosure varies,commercial interest; client-driven framing,check method box; cite original data for aggregators
+Bain & Company (incl. luxury study with Altagamma),https://www.bain.com,industry,"luxury, strategy",industry report,free summaries / paid,none or paid,often surveys or proprietary data; method disclosure varies,commercial interest; client-driven framing,check method box; cite original data for aggregators
+Deloitte Insights,https://www2.deloitte.com/insights,industry,"consumer, retail, tech",industry report,free summaries / paid,none or paid,often surveys or proprietary data; method disclosure varies,commercial interest; client-driven framing,check method box; cite original data for aggregators
+PwC,https://www.pwc.com,industry,"consumer, economy",industry report,free summaries / paid,none or paid,often surveys or proprietary data; method disclosure varies,commercial interest; client-driven framing,check method box; cite original data for aggregators
+Gartner,https://www.gartner.com,industry,"technology, marketing",industry report,free summaries / paid,none or paid,often surveys or proprietary data; method disclosure varies,commercial interest; client-driven framing,check method box; cite original data for aggregators
+Forrester,https://www.forrester.com,industry,"CX, marketing tech",industry report,free summaries / paid,none or paid,often surveys or proprietary data; method disclosure varies,commercial interest; client-driven framing,check method box; cite original data for aggregators
+NielsenIQ,https://nielseniq.com,industry,retail measurement,industry report,free summaries / paid,none or paid,often surveys or proprietary data; method disclosure varies,commercial interest; client-driven framing,check method box; cite original data for aggregators
+Kantar,https://www.kantar.com,industry,"brands, media",industry report,free summaries / paid,none or paid,often surveys or proprietary data; method disclosure varies,commercial interest; client-driven framing,check method box; cite original data for aggregators
+Ipsos,https://www.ipsos.com,industry,"public opinion, consumer",industry report,free summaries / paid,none or paid,often surveys or proprietary data; method disclosure varies,commercial interest; client-driven framing,check method box; cite original data for aggregators
+Mintel,https://www.mintel.com,industry,consumer trends,industry report,free summaries / paid,none or paid,often surveys or proprietary data; method disclosure varies,commercial interest; client-driven framing,check method box; cite original data for aggregators
+Euromonitor,https://www.euromonitor.com,industry,market sizes,industry report,free summaries / paid,none or paid,often surveys or proprietary data; method disclosure varies,commercial interest; client-driven framing,check method box; cite original data for aggregators
+WARC,https://www.warc.com,industry,advertising effectiveness,industry report,free summaries / paid,none or paid,often surveys or proprietary data; method disclosure varies,commercial interest; client-driven framing,check method box; cite original data for aggregators
+eMarketer (Insider Intelligence),https://www.emarketer.com,industry,digital marketing forecasts,industry report,free summaries / paid,none or paid,often surveys or proprietary data; method disclosure varies,commercial interest; client-driven framing,check method box; cite original data for aggregators
+Statista,https://www.statista.com,industry,aggregated statistics,industry report,free summaries / paid,none or paid,often surveys or proprietary data; method disclosure varies,commercial interest; client-driven framing,check method box; cite original data for aggregators
+Harvard Business Review,https://hbr.org,practitioner,management,practitioner articles,paywalled,none,editorial; some research-based,success-story bias,not peer reviewed in journal sense
+MIT Sloan Management Review,https://sloanreview.mit.edu,practitioner,"management, AI",practitioner articles,paywalled,none,editorial; some surveys,,
+Business of Fashion,https://www.businessoffashion.com,trade-media,"fashion, retail",journalism,free/paywalled,none,reporting,industry access journalism; PR-sourced stories,date everything; trace to primary
+Vogue Business,https://www.voguebusiness.com,trade-media,"fashion, retail",journalism,free/paywalled,none,reporting,industry access journalism; PR-sourced stories,date everything; trace to primary
+WWD,https://wwd.com,trade-media,"fashion, retail",journalism,free/paywalled,none,reporting,industry access journalism; PR-sourced stories,date everything; trace to primary
+Glossy,https://www.glossy.co,trade-media,"fashion, retail",journalism,free/paywalled,none,reporting,industry access journalism; PR-sourced stories,date everything; trace to primary
+Retail Dive,https://www.retaildive.com,trade-media,"fashion, retail",journalism,free/paywalled,none,reporting,industry access journalism; PR-sourced stories,date everything; trace to primary
+Modern Retail,https://www.modernretail.co,trade-media,"fashion, retail",journalism,free/paywalled,none,reporting,industry access journalism; PR-sourced stories,date everything; trace to primary
+Sourcing Journal,https://sourcingjournal.com,trade-media,"fashion, retail",journalism,free/paywalled,none,reporting,industry access journalism; PR-sourced stories,date everything; trace to primary
+Textile Exchange,https://textileexchange.org,nonprofit,fashion sustainability,industry data reports,free,none,member and market data,industry-funded,method notes vary
+Fashion Revolution (Fashion Transparency Index),https://www.fashionrevolution.org,nonprofit,fashion transparency,index,free,none,disclosure scoring,"measures disclosure, not performance",
+Reuters,https://www.reuters.com,news,general/business,journalism,free/paywalled,none,reporting,editorial line,secondary; date and trace claims
+Associated Press,https://apnews.com,news,general/business,journalism,free/paywalled,none,reporting,editorial line,secondary; date and trace claims
+Financial Times,https://www.ft.com,news,general/business,journalism,free/paywalled,none,reporting,editorial line,secondary; date and trace claims
+Bloomberg,https://www.bloomberg.com,news,general/business,journalism,free/paywalled,none,reporting,editorial line,secondary; date and trace claims
+Wall Street Journal,https://www.wsj.com,news,general/business,journalism,free/paywalled,none,reporting,editorial line,secondary; date and trace claims
+The Economist,https://www.economist.com,news,general/business,journalism,free/paywalled,none,reporting,editorial line,secondary; date and trace claims
+BBC News,https://www.bbc.com/news,news,general/business,journalism,free/paywalled,none,reporting,editorial line,secondary; date and trace claims
+New York Times,https://www.nytimes.com,news,general/business,journalism,free/paywalled,none,reporting,editorial line,secondary; date and trace claims
+MIT Technology Review,https://www.technologyreview.com,news,general/business,journalism,free/paywalled,none,reporting,editorial line,secondary; date and trace claims
+US Census Bureau,https://www.census.gov,government/institutional,"demographics, retail sales",official statistics,free,API,documented methodology,definitions and revisions,check vintage and definitions
+Bureau of Labor Statistics,https://www.bls.gov,government/institutional,"prices, employment, consumer expenditure",official statistics,free,API,documented methodology,definitions and revisions,check vintage and definitions
+Bureau of Economic Analysis,https://www.bea.gov,government/institutional,"GDP, consumer spending",official statistics,free,API,documented methodology,definitions and revisions,check vintage and definitions
+FRED (St. Louis Fed),https://fred.stlouisfed.org,government/institutional,economic time series,official statistics,free,API,documented methodology,definitions and revisions,check vintage and definitions
+World Bank Open Data,https://data.worldbank.org,government/institutional,development indicators,official statistics,free,API,documented methodology,definitions and revisions,check vintage and definitions
+OECD Data,https://data.oecd.org,government/institutional,"economy, OECD countries",official statistics,free,API,documented methodology,definitions and revisions,check vintage and definitions
+IMF Data,https://data.imf.org,government/institutional,"macro, finance",official statistics,free,API,documented methodology,definitions and revisions,check vintage and definitions
+Eurostat,https://ec.europa.eu/eurostat,government/institutional,EU statistics,official statistics,free,API,documented methodology,definitions and revisions,check vintage and definitions
+Pew Research Center,https://www.pewresearch.org,government/institutional,"public opinion, technology use",survey research,free,datasets,documented methodology,definitions and revisions,check vintage and definitions
+SEC EDGAR,https://www.sec.gov/edgar,government/institutional,company filings,official statistics,free,API,documented methodology,definitions and revisions,check vintage and definitions
+Data.gov,https://data.gov,government/institutional,US open data,official statistics,free,varies,documented methodology,definitions and revisions,check vintage and definitions

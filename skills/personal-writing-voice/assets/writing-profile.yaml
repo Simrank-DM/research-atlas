@@ -1,0 +1,13 @@
+owner: ""
+updated: null
+samples_used: []          # filenames or titles, user-written only
+sentence_length: {typical_words: null, variation: ""}
+vocabulary: {level: "", favourites: [], avoid: []}
+formality: ""             # e.g., conversational-academic
+paragraphs: {typical_sentences: null, opening_style: "", closing_style: ""}
+transitions_used: []
+first_person: ""          # e.g., "I for decisions and reflection, not for findings"
+hedging: ""
+formatting: {bullets: "", headings: "", bold: ""}
+reflection_style: ""
+notes: ""

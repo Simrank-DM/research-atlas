@@ -1,0 +1,30 @@
+---
+title: "Report title"
+author: "Your Name"
+date: today
+---
+
+## Summary
+
+State the answer first.
+
+## Method
+
+Design, sample, measures, analysis (see run IDs in the appendix).
+
+## Results
+
+```{r}
+#| label: tbl-main
+#| tbl-cap: "Main model (RUN-YYYYMMDD-NN)"
+# read saved output, do not retype numbers
+```
+
+## Discussion
+
+## References
+
+::: {#refs}
+:::
+
+## Appendix: runs and AI use

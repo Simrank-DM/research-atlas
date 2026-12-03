@@ -1,0 +1,3 @@
+claim_id,project_id,claim_text,claim_type,source_id,location,support_status,checker,checked_date
+CLM-demo-001,PRJ-demo,Privacy concern weakened the personalization–intention link,reported,SRC-leeortiz2024a,Table 3,supported,fact-checker,2026-12-02
+CLM-demo-002,PRJ-demo,The sample was 212 US undergraduates,reported,SRC-leeortiz2024a,p. 6,pending,,
