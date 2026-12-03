@@ -78,4 +78,10 @@ docs/              architecture, benchmark, standards, methodology, style, guide
 
 Version 0.1.0. Built from the Academic Research Intelligence Kit (prompt 01) and the ARS source audit of 26 November 2026. Nothing in this repository is copied from other projects; see [NOTICE.md](NOTICE.md) and [docs/benchmark.md](docs/benchmark.md) for what inspired what. Requirements traceability: [docs/requirements-coverage.md](docs/requirements-coverage.md).
 
-License: MIT ([LICENSE](LICENSE)).
+## Cite this work
+
+If Research Atlas helped your research, coursework or paper, please cite it. GitHub's **Cite this repository** button (from [CITATION.cff](CITATION.cff)) gives APA and BibTeX. APA 7:
+
+> Kaur, S. (2026). *Research Atlas: Agent skills and workflows for academic research, intelligence and organization* (Version 0.1.0) [Computer software]. https://github.com/Simrank-DM/research-atlas
+
+License: MIT ([LICENSE](LICENSE)). Copies and derivatives must keep the copyright notice.
