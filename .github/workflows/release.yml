@@ -1,7 +1,9 @@
 name: release
+# Runs when a release is published on GitHub (Releases > Draft a new release > Publish).
+# Builds the combined skill and attaches research-atlas.skill to that release.
 on:
-  push:
-    tags: ["v*"]
+  release:
+    types: [published]
 permissions:
   contents: write
 jobs:
@@ -14,10 +16,7 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python scripts/validate_skills.py && python -m pytest -q
       - run: python scripts/build_bundle.py
-      - name: Publish release with the combined skill attached
+      - name: Attach the combined skill to the release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          gh release create "$GITHUB_REF_NAME" dist/research-atlas.skill \
-            --title "Research Atlas $GITHUB_REF_NAME" \
-            --notes "Download research-atlas.skill and add it to Claude as a skill. See README for Claude Code and Codex."
+        run: gh release upload "${{ github.event.release.tag_name }}" dist/research-atlas.skill --clobber
