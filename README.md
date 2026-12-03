@@ -29,19 +29,33 @@ Six agents (`researcher`, `librarian`, `methodologist`, `statistician`, `academi
 4. **Originals are read-only.** Destructive, external or publishing actions need human approval.
 5. **Writing help never conceals AI use** and never targets detectors or plagiarism checks.
 
-## Quick start
+## Use it
+
+**Claude app (easiest, no setup).** Download `research-atlas.skill` from the [latest release](https://github.com/Simrank-DM/research-atlas/releases/latest) and add it to Claude as a skill. That one file has everything: 18 workflows, 23 modules, templates and the check scripts.
+
+**Claude Code.** Clone the repo and either install it as a plugin (it has `.claude-plugin/plugin.json`) or copy the combined skill:
 
 ```bash
-git clone <your-fork-url> research-atlas && cd research-atlas
+git clone https://github.com/Simrank-DM/research-atlas.git && cd research-atlas
 python -m pip install -r requirements.txt
-python scripts/validate_skills.py          # spec check for every skill
-python -m pytest -q                         # unit + adversarial tests
-python scripts/registers.py knowledge-base  # check your research registers
+python scripts/build_bundle.py
+cp -r dist/research-atlas ~/.claude/skills/
 ```
 
-**One combined skill.** `python scripts/build_bundle.py` packages everything (router, 23 modules, 18 workflows, templates, scripts) as `dist/research-atlas.skill`, which you can add to Claude as a single skill.
+**Codex and other agents.** Clone the repo and open it; agents read `AGENTS.md`. Details: [docs/installation.md](docs/installation.md).
 
-Or install the skills individually for your agent host: [docs/installation.md](docs/installation.md). First real task: [docs/getting-started.md](docs/getting-started.md).
+Then start with [docs/getting-started.md](docs/getting-started.md), or ask your agent: *"Use Research Atlas. Here's my assignment brief, set up the project."*
+
+### Keep your research private
+
+`knowledge-base/` in this repo is an empty template. Don't fill it in a public clone. Copy it somewhere private (or a private fork) and point the scripts there, e.g. `python scripts/registers.py ~/research/knowledge-base --summary`. Licensed PDFs, raw participant data and unpublished work should never go into a public repo.
+
+### Check your install
+
+```bash
+python scripts/validate_skills.py   # every skill passes the Agent Skills spec
+python -m pytest -q                  # unit + adversarial tests
+```
 
 ## Repository map
 
